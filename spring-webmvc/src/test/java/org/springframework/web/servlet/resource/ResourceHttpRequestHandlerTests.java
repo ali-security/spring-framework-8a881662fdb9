@@ -438,6 +438,11 @@ public class ResourceHttpRequestHandlerTests {
 		testInvalidPath("/Meta-Inf/MANIFEST.MF", handler);
 		testInvalidPath("%77eb-inf/web.xml", handler);
 		testInvalidPath("%6Deta-inf/MANIFEST.MF", handler);
+		testInvalidPath("file:testsecret/secret.txt", handler);
+		testInvalidPath("/file:testsecret/secret.txt", handler);
+		testInvalidPath("url:testsecret/secret.txt", handler);
+		testInvalidPath("/url:testsecret/secret.txt", handler);
+		testInvalidPath("classpath:testsecret/secret.txt", handler);
 
 		verify(resolver, never()).resolveResource(any(), any(), any(), any());
 	}

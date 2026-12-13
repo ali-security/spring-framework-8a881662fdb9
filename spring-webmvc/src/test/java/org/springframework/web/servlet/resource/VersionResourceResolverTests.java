@@ -285,6 +285,21 @@ public class VersionResourceResolverTests {
 		verifyNoMoreInteractions(chain);
 	}
 
+	@Test
+	public void resolveResourceWithUrlWithoutSlashAfterVersionRemoved() throws Exception {
+		for (String file : new String[] {"file:etc/passwd", "/file:etc/passwd", "url:etc/passwd",
+				"/url:etc/passwd", "classpath:testsecret/secret.txt"}) {
+			String requestPath = "v1" + file;
+			ResourceResolverChain chain = mock(ResourceResolverChain.class);
+			given(chain.resolveResource(null, requestPath, this.locations)).willReturn(null);
+
+			this.resolver.setStrategyMap(Collections.singletonMap("/**", new FixedVersionStrategy("v1")));
+			assertNull(file, this.resolver.resolveResourceInternal(null, requestPath, this.locations, chain));
+			verify(chain, times(1)).resolveResource(null, requestPath, this.locations);
+			verifyNoMoreInteractions(chain);
+		}
+	}
+
 	private void testResolveResourceWithInvalidPathAfterVersionRemoved(String requestPath) {
 		ResourceResolverChain chain = mock(ResourceResolverChain.class);
 		given(chain.resolveResource(null, requestPath, this.locations)).willReturn(null);
